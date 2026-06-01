@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaxy Explorer | Space Information Website</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Loader */
+#loader{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.loader-circle{
+    width:80px;
+    height:80px;
+    border:6px solid #fff;
+    border-top:6px solid cyan;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    100%{transform:rotate(360deg);}
+}
+
+/* Galaxy Background */
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=2000");
+    background-size:cover;
+    z-index:-2;
+}
+
+.overlay{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.65);
+    z-index:-1;
+}
+
+/* Navbar */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 8%;
+    background:rgba(0,0,0,.6);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:cyan;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:cyan;
+}
+
+#themeBtn{
+    padding:8px 14px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    background:cyan;
+    color:#000;
+    font-weight:600;
+}
+
+/* Hero */
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:700px;
+    font-size:1.1rem;
+}
+
+.hero button{
+    margin-top:25px;
+    padding:14px 30px;
+    border:none;
+    border-radius:30px;
+    background:cyan;
+    font-size:18px;
+    cursor:pointer;
+}
+
+/* Sections */
+section{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:2.5rem;
+    color:cyan;
+}
+
+/* Search */
+.search-box{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.search-box input{
+    width:350px;
+    max-width:90%;
+    padding:12px;
+    border:none;
+    border-radius:30px;
+}
+
+/* Planet Cards */
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:20px;
+    transition:.4s;
+    text-align:center;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px cyan;
+}
+
+.card img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:50%;
+    margin-bottom:15px;
+}
+
+/* Facts */
+.fact-box{
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+}
+
+.fact-box button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:cyan;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+#fact{
+    margin-top:20px;
+    font-size:1.2rem;
+}
+
+/* Gallery */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:15px;
+    transition:.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+/* News */
+.news-card{
+    background:rgba(255,255,255,.08);
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+/* Contact */
+form{
+    max-width:700px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+form input,
+form textarea{
+    padding:15px;
+    border:none;
+    border-radius:10px;
+}
+
+form button{
+    padding:15px;
+    border:none;
+    background:cyan;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:30px;
+    background:rgba(0,0,0,.7);
+}
+
+/* Light Mode */
+.light{
+    background:#f5f7ff;
+    color:#111;
+}
+
+.light .card,
+.light .news-card{
+    background:white;
+    color:#111;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    nav{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:2.5rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+    <div class="loader-circle"></div>
+</div>
+
+<div class="stars"></div>
+<div class="overlay"></div>
+
+<nav>
+    <div class="logo">🚀 Galaxy Explorer</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#solar">Solar System</a></li>
+        <li><a href="#astronauts">Astronauts</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <button id="themeBtn">🌙</button>
+</nav>
+
+<section class="hero" id="home">
+    <h1>Explore The Universe</h1>
+    <p>
+        Journey through planets, stars, galaxies and the mysteries
+        of the cosmos with our interactive NASA-inspired space portal.
+    </p>
+    <button onclick="document.getElementById('solar').scrollIntoView()">
+        Start Exploring
+    </button>
+</section>
+
+<section id="solar">
+    <h2 class="section-title">Solar System</h2>
+
+    <div class="search-box">
+        <input type="text" id="searchPlanet" placeholder="Search Planet...">
+    </div>
+
+    <div class="card-grid" id="planetContainer">
+
+        <div class="card planet">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Mercury_in_true_color.jpg">
+            <h3>Mercury</h3>
+            <p>Closest planet to the Sun.</p>
+        </div>
+
+        <div class="card planet">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg">
+            <h3>Venus</h3>
+            <p>Hottest planet in our Solar System.</p>
+        </div>
+
+        <div class="card planet">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg">
+            <h3>Earth</h3>
+            <p>Our home planet.</p>
+        </div>
+
+        <div class="card planet">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg">
+            <h3>Mars</h3>
+            <p>The Red Planet.</p>
+        </div>
+
+        <div class="card planet">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg">
+            <h3>Jupiter</h3>
+            <p>Largest planet in the Solar System.</p>
+        </div>
+
+        <div class="card planet">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox.jpg">
+            <h3>Saturn</h3>
+            <p>Known for beautiful rings.</p>
+        </div>
+
+        <div class="card planet">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg">
+            <h3>Uranus</h3>
+            <p>Ice giant with blue color.</p>
+        </div>
+
+        <div class="card planet">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Neptune_Full.jpg">
+            <h3>Neptune</h3>
+            <p>Farthest known planet.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="facts">
+    <h2 class="section-title">Space Facts Generator</h2>
+
+    <div class="fact-box">
+        <button onclick="generateFact()">Generate Fact</button>
+        <p id="fact">Click the button to discover a space fact.</p>
+    </div>
+</section>
+
+<section id="astronauts">
+    <h2 class="section-title">Famous Astronauts</h2>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <h3>Neil Armstrong</h3>
+            <p>First human to walk on the Moon.</p>
+        </div>
+
+        <div class="card">
+            <h3>Buzz Aldrin</h3>
+            <p>Apollo 11 Moon mission astronaut.</p>
+        </div>
+
+        <div class="card">
+            <h3>Yuri Gagarin</h3>
+            <p>First human in space.</p>
+        </div>
+
+        <div class="card">
+            <h3>Kalpana Chawla</h3>
+            <p>First Indian-born woman in space.</p>
+        </div>
+
+        <div class="card">
+            <h3>Sunita Williams</h3>
+            <p>Record-breaking astronaut.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="gallery">
+    <h2 class="section-title">Space Gallery</h2>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564">
+        <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa">
+        <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca">
+    </div>
+</section>
+
+<section id="news">
+    <h2 class="section-title">Space News</h2>
+
+    <div class="news-card">
+        <h3>🚀 Mars Exploration</h3>
+        <p>Scientists continue discovering new information about Mars.</p>
+    </div>
+
+    <div class="news-card">
+        <h3>🔭 James Webb Telescope</h3>
+        <p>Capturing stunning images of distant galaxies.</p>
+    </div>
+
+    <div class="news-card">
+        <h3>🛰 Future Missions</h3>
+        <p>New lunar and deep-space missions are under development.</p>
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">Contact Us</h2>
+
+    <form id="contactForm">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <input type="text" placeholder="Subject" required>
+        <textarea rows="5" placeholder="Message"></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Galaxy Explorer | Space Information Website</p>
+</footer>
+
+<script>
+// Loader
+window.addEventListener("load",()=>{
+    setTimeout(()=>{
+        document.getElementById("loader").style.display="none";
+    },1500);
+});
+
+// Space Facts
+const facts=[
+"One day on Venus is longer than one year on Venus.",
+"The Sun contains 99.8% of our Solar System's mass.",
+"Neutron stars can spin 600 times per second.",
+"Jupiter has more than 90 known moons.",
+"Light from the Sun reaches Earth in about 8 minutes."
+];
+
+function generateFact(){
+    let random=Math.floor(Math.random()*facts.length);
+    document.getElementById("fact").innerText=facts[random];
+}
+
+// Dark Mode
+const btn=document.getElementById("themeBtn");
+
+btn.addEventListener("click",()=>{
+    document.body.classList.toggle("light");
+
+    if(document.body.classList.contains("light")){
+        btn.innerHTML="☀";
+    }else{
+        btn.innerHTML="🌙";
+    }
+});
+
+// Planet Search
+document.getElementById("searchPlanet").addEventListener("keyup",function(){
+
+    let value=this.value.toLowerCase();
+
+    document.querySelectorAll(".planet").forEach(card=>{
+        let text=card.innerText.toLowerCase();
+
+        if(text.includes(value)){
+            card.style.display="block";
+        }else{
+            card.style.display="none";
+        }
+    });
+});
+
+// Contact Form
+document.getElementById("contactForm").addEventListener("submit",(e)=>{
+    e.preventDefault();
+    alert("Message Sent Successfully!");
+});
+</script>
+
+</body>
+</html>
